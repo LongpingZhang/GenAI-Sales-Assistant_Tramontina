@@ -363,7 +363,8 @@ class LLMChatbot:
 
     @staticmethod
     async def get_response(
-        user_id: str, user_cep: str | None, user_message: str, is_of_legal_age: bool | None, debug_mode: bool = False
+        user_id: str, user_cep: str | None, user_message: str, is_of_legal_age: bool | None, debug_mode: bool = False,
+        guardrail_mode: bool = True
     ) -> list[ChatbotResponse] | dict:
         """Gets the chatbot's response to the user's message.
 
@@ -374,6 +375,7 @@ class LLMChatbot:
         user_message: The user's message to the chatbot.
         is_of_legal_age: Boolean indicating if the user is over legal age.
         debug_mode: When activated, the chatbot will return a dict containing processing data and also the list of responses
+        guardrail_mode: When activated, the chatbot will check whether the text of user input and system response is inappropriate
 
         Returns:
 
@@ -385,8 +387,9 @@ class LLMChatbot:
         print(Fore.BLUE + "User message: ", Fore.BLUE + user_message)
 
         # Guardrails checks for the input before processing the message and adding it to the history:
-        if not await Guardrails.run_input_guardrails(user_message):
-            return [{"text": LLMChatbot._guardrails_warning, "buttons": None}]
+        if guardrail_mode:
+            if not await Guardrails.run_input_guardrails(user_message):
+                return [{"text": LLMChatbot._guardrails_warning, "buttons": None}]
 
         messages = LLMChatbot._response_pre_processing(user_id, user_message)
         tools = chatbot_prompt_tools
@@ -428,8 +431,9 @@ class LLMChatbot:
         final_answer = completion_response["content"]
 
         # Guardrails checks for the output before sending the response or adding it to the history:
-        if not Guardrails.run_output_guardrails(user_message):
-            return [{"text": LLMChatbot._guardrails_warning, "buttons": None}]
+        if guardrail_mode:
+            if not Guardrails.run_output_guardrails(user_message):
+                return [{"text": LLMChatbot._guardrails_warning, "buttons": None}]
 
         return_responses = LLMChatbot._response_post_processing(user_id, final_answer)
 

@@ -174,7 +174,7 @@ class LLMProcessing(Action):
             dispatcher.utter_message(text=greeting)
 
         responses = await LLMChatbot.get_response(
-            user_id, zipcode, message, is_legal_age
+            user_id, zipcode, message, is_legal_age, guardrail_mode=False
         )
 
         return_responses(responses, dispatcher)
