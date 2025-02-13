@@ -48,11 +48,16 @@ To install the dependencies and execute the actions server:
 
 1. Run `cd retailGPT/actions_server` to go to the Rasa chatbot directory
 2. Run `poetry install` to install the dependencies in your current active environment (using a separate python environment is advisable)
-3. Make sure you have an environment variable `OPENAI_API_KEY` set with your API key value
-   1. If you prefer using Open AI through Microsoft Azure, make sure you edit the boolean use_azure in llm_handler to True and set the following environment variables: 
-       1. `AZURE_OPENAI_API_KEY`: key for azure Open AI
-       2. `AZURE_RESOURCE`: Azure resource in which the model is deployed
-       3. `AZURE_API_VERSION`: Api version of the deployment
+3. If using Open AI API directly, make sure you have an environment variable `OPENAI_API_KEY` set with your API key value
+   1. If you prefer using Open AI through Microsoft Azure, make sure you have an environment variable  set with the value and set the following environment variables: 
+       1. `LLM_PROVIDER`: "azure" 
+       2. `AZURE_OPENAI_API_KEY`: key for azure Open AI
+       3. `AZURE_RESOURCE`: Azure resource in which the model is deployed
+       4. `AZURE_API_VERSION`: Api version of the deployment
+4. If using open-sourced LLMs through Ollama, make sure you set the following environment variables:
+      1. `LLM_PROVIDER`: "ollama" 
+      2. `OLLAMA_MODEL`: name of the model, like `deepseek-r1:1.5b`
+      3. `OPENAI_API_KEY` (for developemnt only): any random string to avoid errors occurred when importing the guardrail module
 4. Run `python -m rasa_sdk --actions actions` for running the server
 
 ## Database

@@ -13,6 +13,7 @@ rasa-sdk = "^3.6.0"
 websockets = "10.0"
 aiohttp = "^3.9.5"
 load-dotenv = "^0.1.0"
+ollama = "^0.4.7"
 
 [[tool.poetry.source]]
 name = "neuralmind-ai"

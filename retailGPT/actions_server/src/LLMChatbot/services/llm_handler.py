@@ -5,6 +5,8 @@ import aiohttp
 from dotenv import load_dotenv
 from openai import BadRequestError
 
+import ollama
+
 load_dotenv()
 
 
@@ -23,18 +25,22 @@ class LLMHandler:
     _openai_api_key: str = os.environ.get("OPENAI_API_KEY", None)
     _openai_model: str = "gpt-4o"
 
+    _ollama_model: str = os.environ.get("OLLAMA_MODEL", None)
+
+    _llm_provider: str = os.environ.get("LLM_PROVIDER", 'openai') # 'openai', 'azure', or 'ollama'
+
     @staticmethod
     async def _post_completion_request(
         session: aiohttp.ClientSession,
         headers: dict,
         messages: list,
         tools: list = None,
-        use_azure: bool = False,
+        provider: str = _llm_provider,
         **kwargs,
     ) -> dict:
         """Posts a completion request to the OpenAI or Azure completions API."""
 
-        if use_azure:
+        if provider == "azure":
             url = f"https://{LLMHandler._azure_resource}.openai.azure.com/openai/deployments/{LLMHandler._azure_model_deployment}/chat/completions?api-version={LLMHandler._api_version}"
             payload = {
                 "model": LLMHandler._azure_model_deployment,
@@ -42,7 +48,7 @@ class LLMHandler:
                 "tools": tools,
                 **kwargs,
             }
-        else:
+        elif provider == "openai":
             url = "https://api.openai.com/v1/chat/completions"
             payload = {
                 "model": LLMHandler._openai_model,
@@ -82,12 +88,31 @@ class LLMHandler:
 
         raise Exception("Max retries exceeded for API requests")
 
+    # Todo: Enable Ollama LLMs to generate content, call external functions, and detect rate limit exceeded
+    @staticmethod
+    async def _call_ollama(
+        messages: list,
+        tools: list = None
+    ) -> dict:
+        """Handles async calls to Ollama API."""
+        try:
+            client = ollama.AsyncClient()
+            response = await client.chat(model=LLMHandler._ollama_model, messages=messages)
+
+            if "message" in response:
+                return response["message"] 
+            else:
+                return {"role": "assistant", "content": "No response from Ollama."}
+        except Exception as e:
+            print(f"Unexpected error in Ollama API call: {e}")
+            return {"role": "assistant", "content": "An error occurred while processing the request with Ollama."}
+
     @staticmethod
     async def call_completions_api(
         messages: list,
         tools: list | None = None,
         session: aiohttp.ClientSession | None = None,
-        use_azure: bool = False,
+        provider: str = _llm_provider,
         **kwargs,
     ) -> dict:
         """Calls the OpenAI completions API to generate a response to the user's message.
@@ -103,13 +128,15 @@ class LLMHandler:
         The response message dict.
 
         """
+        if provider == "ollama":
+            return await LLMHandler._call_ollama(messages)
 
-        if use_azure:
+        if provider == "azure":
             headers = {
                 "Content-Type": "application/json",
                 "api-key": f"{LLMHandler._azure_openai_api_key}",
             }
-        else:
+        elif provider == "openai":
             headers = {
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {LLMHandler._openai_api_key}",
@@ -118,7 +145,7 @@ class LLMHandler:
         try:
             async with aiohttp.ClientSession() as session:
                 return await LLMHandler._post_completion_request(
-                    session, headers, messages, tools, use_azure=use_azure, **kwargs
+                    session, headers, messages, tools, provider=provider, **kwargs
                 )
 
         except BadRequestError as e:
@@ -144,12 +171,13 @@ class LLMHandler:
                 "function_call": None,
                 "tool_calls": None,
             }
-        
+    
+    # This method is currently not used in any other modules
     @staticmethod
     def call_completions_api_sync(
         messages: list,
         tools: list | None = None,
-        use_azure: bool = False,
+        provider: str = _llm_provider,
         **kwargs,
     ) -> dict:
         """Synchronous wrapper for the asynchronous call_completions_api."""
@@ -163,7 +191,7 @@ class LLMHandler:
 
         result = loop.run_until_complete(
             LLMHandler.call_completions_api(
-                messages, tools=tools, use_azure=use_azure, **kwargs
+                messages, tools=tools, provider=provider, **kwargs
             )
         )
 
