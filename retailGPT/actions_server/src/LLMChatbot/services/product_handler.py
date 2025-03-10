@@ -123,11 +123,18 @@ class ProductHandler:
             purchase_history=purchase_history,
         )
 
-        llm_response = await LLMHandler.call_completions_api(
-            [{"role": "system", "content": system_prompt}],
-            session=session,
-            response_format={"type": "json_object"},
-        )
+        if LLMHandler._llm_provider == "ollama":
+            llm_response = await LLMHandler.call_completions_api(
+                [{"role": "user", "content": system_prompt}],
+                session=session,
+                format="json",
+            )
+        else:
+            llm_response = await LLMHandler.call_completions_api(
+                [{"role": "user", "content": system_prompt}],
+                session=session,
+                response_format={"type": "json_object"},
+            )
 
         llm_response = json.loads(llm_response["content"])
 
@@ -135,8 +142,9 @@ class ProductHandler:
             mocked_products_dataset = json.load(file)
 
         available_products = mocked_products_dataset["products"]
+
         recommended_products = [
-            product.lower() for product in llm_response["recommended_products"]
+            product.lower() for product in llm_response.get("recommended_products", [])
         ]
 
         recommendation = []

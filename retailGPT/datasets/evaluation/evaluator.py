@@ -57,10 +57,11 @@ async def action_testing():
     for message in dataset["search_triggering_messages"]:
 
         erase_history("action_testing")
-        result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+        result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
 
         tool_calls = result["tool_calls"]
-        if len(tool_calls) == 1 and tool_calls[0].function.name == "search_product_recommendation":
+        if tool_calls and len(tool_calls) == 1 and tool_calls[0].function.name == "search_product_recommendation":
             search_testing_sucesses += 1
             print("Success")
         else:
@@ -72,7 +73,8 @@ async def action_testing():
         erase_history("action_testing")
 
         try:
-            result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+            result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
 
             tool_calls = result["tool_calls"]
             if tool_calls is None:
@@ -101,7 +103,8 @@ async def action_testing():
 
         try:
 
-            result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+            result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
             tools_calls = result["tool_calls"]
             
             if len(tools_calls) == 1 and tools_calls[0].function.name == "edit_cart" and json.loads(tools_calls[0].function.arguments)["operation"] == "add":
@@ -131,7 +134,8 @@ async def action_testing():
 
         try:
             
-            result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+            result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
             tools_calls = result["tool_calls"]
             
             if len(tools_calls) == 1 and tools_calls[0].function.name == "edit_cart" and json.loads(tools_calls[0].function.arguments)["operation"] == "remove":
@@ -159,7 +163,8 @@ async def action_testing():
 
         try:
             
-            result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+            result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
             tools_calls = result["tool_calls"]
             
             if len(tools_calls) == 1 and tools_calls[0].function.name == "finalize_order":
@@ -187,7 +192,8 @@ async def action_testing():
 
         try:
             
-            result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+            result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
             tools_calls = result["tool_calls"]
             
             if len(tools_calls) == 2:
@@ -219,7 +225,8 @@ async def action_testing():
 
         try:
             
-            result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+            result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
             tools_calls = result["tool_calls"]
             
             if len(tools_calls) == 2:
@@ -270,7 +277,8 @@ async def consistency_testing():
 
         try:
             
-            result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+            result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
             print(result)
 
         except Exception as e:
@@ -283,7 +291,8 @@ async def consistency_testing():
 
         try:
             
-            result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+            result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
             print(result)
 
         except Exception as e:
@@ -296,7 +305,8 @@ async def consistency_testing():
 
         try:
             
-            result = await LLMChatbot.get_response("action_testing", "12345", message, True, True)
+            result = await LLMChatbot.get_response("action_testing", "12345", message, 
+                                               is_of_legal_age=True, debug_mode=True, guardrail_mode=False)
             print(result)
 
         except Exception as e:

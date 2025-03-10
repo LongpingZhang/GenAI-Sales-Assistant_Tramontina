@@ -1,6 +1,7 @@
 import asyncio
 import os
 
+from LLMChatbot.services.ollama_integration.ollama_tool_calls_handler import ToolCallHandler
 import aiohttp
 from dotenv import load_dotenv
 from openai import BadRequestError
@@ -92,20 +93,22 @@ class LLMHandler:
     @staticmethod
     async def _call_ollama(
         messages: list,
-        tools: list = None
+        tools: list | None = None,
+        session: aiohttp.ClientSession | None = None,
+        **kwargs,
     ) -> dict:
         """Handles async calls to Ollama API."""
         try:
             client = ollama.AsyncClient()
-            response = await client.chat(model=LLMHandler._ollama_model, messages=messages)
+            response = await client.chat(model=LLMHandler._ollama_model, messages=messages, tools=tools, **kwargs)
 
             if "message" in response:
-                return response["message"] 
+                return ToolCallHandler._process_response(response)
             else:
-                return {"role": "assistant", "content": "No response from Ollama."}
+                return {"role": "assistant", "content": "No response from Ollama.", "tool_calls": None}
         except Exception as e:
             print(f"Unexpected error in Ollama API call: {e}")
-            return {"role": "assistant", "content": "An error occurred while processing the request with Ollama."}
+            return {"role": "assistant", "content": "An error occurred while processing the request with Ollama.", "tool_calls": None}
 
     @staticmethod
     async def call_completions_api(
@@ -129,7 +132,7 @@ class LLMHandler:
 
         """
         if provider == "ollama":
-            return await LLMHandler._call_ollama(messages)
+            return await LLMHandler._call_ollama(messages, tools, session, **kwargs)
 
         if provider == "azure":
             headers = {

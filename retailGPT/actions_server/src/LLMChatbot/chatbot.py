@@ -251,7 +251,10 @@ class LLMChatbot:
                 {
                     "id": tool_call.id,
                     "type": tool_call.type,
-                    "function": dict(tool_call.function),
+                    "function": {
+                        "name": tool_call.function.name,
+                        "arguments": json.loads(tool_call.function.arguments)
+                    },
                 }
             )
         return tool_call_message
