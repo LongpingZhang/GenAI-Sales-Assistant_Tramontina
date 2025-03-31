@@ -70,3 +70,11 @@
         - slot_was_set:
           - modify_details: "set"
         - action: correct_detail
+
+    - rule: Summarize details before confirmation
+      steps:
+        - action: payment_method_form
+        - active_loop: null
+        - action: summarize_details
+        - action: confirmation_form
+        - active_loop: confirmation_form
