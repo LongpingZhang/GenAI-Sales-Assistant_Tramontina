@@ -1,6 +1,9 @@
 import json
 from pathlib import Path
 from typing import List
+import pandasai as pai
+from pandasai_openai import OpenAI
+import os
 
 import aiohttp
 from ..prompts import product_search_prompt
@@ -114,35 +117,53 @@ class ProductHandler:
         The product recommendations based on the user's demand, in the form of a list of dicts.
         """
 
-        catalog = ProductHandler._get_product_catalog(zipcode)
-        purchase_history = ProductHandler._get_purchase_history(zipcode)
+        # catalog = ProductHandler._get_product_catalog(zipcode)
+        # purchase_history = ProductHandler._get_purchase_history(zipcode)
 
-        system_prompt = product_search_prompt.format(
-            product_catalog=catalog,
-            search=product_query,
-            purchase_history=purchase_history,
-        )
+        # system_prompt = product_search_prompt.format(
+        #     product_catalog=catalog,
+        #     search=product_query,
+        #     purchase_history=purchase_history,
+        # )
 
-        llm_response = await LLMHandler.call_completions_api(
-            [{"role": "system", "content": system_prompt}],
-            session=session,
-            response_format={"type": "json_object"},
-        )
+        # llm_response = await LLMHandler.call_completions_api(
+        #     [{"role": "system", "content": system_prompt}],
+        #     session=session,
+        #     response_format={"type": "json_object"},
+        # )
 
-        llm_response = json.loads(llm_response["content"])
+        # llm_response = json.loads(llm_response["content"])
 
-        with open(ProductHandler._mocked_products_path, "r") as file:
-            mocked_products_dataset = json.load(file)
+        # with open(ProductHandler._mocked_products_path, "r") as file:
+        #     mocked_products_dataset = json.load(file)
 
-        available_products = mocked_products_dataset["products"]
-        recommended_products = [
-            product.lower() for product in llm_response["recommended_products"]
-        ]
+        # available_products = mocked_products_dataset["products"]
+        # recommended_products = [
+        #     product.lower() for product in llm_response["recommended_products"]
+        # ]
 
-        recommendation = []
-        for product in available_products:
-            if product["product_name"].lower() in recommended_products:
-                recommendation.append(product)
+        # recommendation = []
+        # for product in available_products:
+        #     if product["product_name"].lower() in recommended_products:
+        #         recommendation.append(product)
+        
+        prompt = f"""
+        You are a product recommendation searcher for a delivery app for a convenience store. Your job is to find product recommendations available for the user based on a description, suggestion or context of what they want. Strictly follow these rules:
+
+        1 - You should recommend products based on the given description or context. If the user is not specific, try to infer the their needs and recommend the most suitable products.
+
+        2 - Analyze the products in the catalog and return only the names of those that potentially fit the user's demand. Return more than one product if necessary. Do not include the product type or price in the response, just the name.
+
+        3 - Only return a list of product names split by '\n', nothing else.
+        
+        Description of the desired product: "{product_query}".
+        """
+        llm = OpenAI(api_token=os.environ.get("OPENAI_API_KEY", None))
+        pai.config.set({"llm": llm})
+        df = pai.read_csv("D:/retailGPT/retailGPT/datasets/TUSA_products_export.csv")
+        llm_response = df.chat(prompt)
+        print("recommend:", llm_response.value)
+        recommendation = llm_response.value.split(", ")
 
         return recommendation[: ProductHandler._recommendation_max_size]
 
@@ -159,14 +180,15 @@ class ProductHandler:
         The formatted product recommendation.
         """
 
-        formatted_recommendation = ""
-        for product in raw_recommendation:
-            product_price = round(product["full_price"], 2)
-            formatted_recommendation += (
-                f"{product['product_name']} - R${product_price} per unit\n"
-            )
+        # formatted_recommendation = ""
+        # for product in raw_recommendation:
+        #     product_price = round(product["full_price"], 2)
+        #     formatted_recommendation += (
+        #         f"{product['product_name']} - R${product_price} per unit\n"
+        #     )
 
-        return formatted_recommendation
+        # return formatted_recommendation
+        return raw_recommendation
 
     @staticmethod
     def _add_recommended_product_data(user_id: str, product_data: dict) -> None:
@@ -325,6 +347,9 @@ class ProductHandler:
         formatted_recommendation = ProductHandler._format_product_recommendation(
             search_output
         )
+        
+        # convert list to string
+        formatted_recommendation = "\n".join(search_output)
 
         print("final recommendation", formatted_recommendation)
 

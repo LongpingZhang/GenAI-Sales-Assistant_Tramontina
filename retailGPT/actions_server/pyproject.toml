@@ -13,6 +13,8 @@ rasa-sdk = "^3.6.0"
 websockets = "10.0"
 aiohttp = "^3.9.5"
 load-dotenv = "^0.1.0"
+pandasai = ">=3.0.0b2"
+pandasai-openai = "^0.1.5"
 
 [[tool.poetry.source]]
 name = "neuralmind-ai"
