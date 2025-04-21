@@ -117,36 +117,6 @@ class ProductHandler:
 
         The product recommendations based on the user's demand, in the form of a list of dicts.
         """
-
-        # catalog = ProductHandler._get_product_catalog(zipcode)
-        # purchase_history = ProductHandler._get_purchase_history(zipcode)
-
-        # system_prompt = product_search_prompt.format(
-        #     product_catalog=catalog,
-        #     search=product_query,
-        #     purchase_history=purchase_history,
-        # )
-
-        # llm_response = await LLMHandler.call_completions_api(
-        #     [{"role": "system", "content": system_prompt}],
-        #     session=session,
-        #     response_format={"type": "json_object"},
-        # )
-
-        # llm_response = json.loads(llm_response["content"])
-
-        # with open(ProductHandler._mocked_products_path, "r") as file:
-        #     mocked_products_dataset = json.load(file)
-
-        # available_products = mocked_products_dataset["products"]
-        # recommended_products = [
-        #     product.lower() for product in llm_response["recommended_products"]
-        # ]
-
-        # recommendation = []
-        # for product in available_products:
-        #     if product["product_name"].lower() in recommended_products:
-        #         recommendation.append(product)
         
         prompt = product_search_prompt.format(product_query=product_query)
         
@@ -199,7 +169,7 @@ class ProductHandler:
         """
         # Load the product catalog into a DataFrame
         user_data = Database.get_data(user_id)
-        df = pd.DataFrame(user_data["recommended_products"])
+        df = pai.SmartDataframe(pd.DataFrame(user_data["recommended_products"][-1]))
 
         # Format the prompt for the LLM
         prompt = product_information_retrieval_prompt.format(

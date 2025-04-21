@@ -125,7 +125,7 @@ You are a sales assistant for the Tramontina e-commerce website. Your job is to 
 
 3 - Product names can be in upper or lower case, so be careful with the case sensitivity.
 
-4 - Only return your response in a string format, answering the user's questions clearly and concisely.
+4 - Always answer the user's questions clearly and concisely.
 
 The user's question is: "{product_query}".
 """
