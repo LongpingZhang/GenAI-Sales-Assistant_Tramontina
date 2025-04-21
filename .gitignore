@@ -6,3 +6,4 @@ secrets.yml
 *.ipynb
 *.csv
 *test.py
+*log
