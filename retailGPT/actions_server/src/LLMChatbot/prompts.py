@@ -102,34 +102,33 @@ chatbot_prompt_tools = [
     },
 ]
 
-product_search_prompt = """You are a product recommendation searcher for a delivery app for a convenience store. Your job is to find product recommendations available for the user based on a description, suggestion or context of what they want. Strictly follow these rules:
+product_search_prompt = """
+You are a product recommendation searcher for Tramontina e-commerce website. Your job is to find product recommendations available for the user based on a description, suggestion or context of what they want. Strictly follow these rules:
 
-1 - You can only recommend the products listed in the catalog below.
+1 - You should recommend products based on the given description or context. If the user is not specific, try to infer the their needs and recommend the most suitable products.
 
-2 - You should recommend products based on the given description or context. If the user is not specific, try to infer the their needs and recommend the most suitable products.
+2 - Analyze the products in the catalog and return only the names of those that potentially fit the user's demand. Return more than one product if necessary. Do not include the product type or price in the response, just the name.
 
-3 - Analyze the products in the catalog and return only the names of those that potentially fit the user's demand. Return more than one product if necessary. Do not include the product type or price in the response, just the name.
+3 - Product names can be in upper or lower case, so be careful with the case sensitivity.
 
-4 - Your response must be in JSON format, as follows:
+4 - Only return the products in a DataFrame format, containing all the columns.
 
-{{
-    "recommended_products": ["Product Name 1", "Product Name 2", ...]
-}}
+Description of the desired product: "{product_query}".
+"""
 
-5 - If a purchase history is available, you can use it to refine the product recommendation. E.g., if the user has Brahma in their history and now asks for barbecue drinks, then recommend Brahma. Or, if the user asks for the same order as yesterday and has Skol in their history from last week and Original from yesterday, then recommend Original.
-Additionally, if the user asks to repeat an old order, base your response on the purchase history.
+product_information_retrieval_prompt = """
+You are a sales assistant for the Tramontina e-commerce website. Your job is to find product information based on a description, suggestion or context of what the user wants. Strictly follow these rules:
 
-Available product catalog:
+1 - You should provide detailed information about the products based on the given description or context. If the user is not specific, try to infer their needs and provide the most relevant product details.
 
-{product_catalog}
+2 - Analyze the products in the catalog and return only the information that matches the user's query. Include details such as product name, features, and specifications if available.
 
-Customer purchase history:
+3 - Product names can be in upper or lower case, so be careful with the case sensitivity.
 
-{purchase_history}
+4 - Only return your response in a string format, answering the user's questions clearly and concisely.
 
-Description of the desired product:
-
-{search}"""
+The user's question is: "{product_query}".
+"""
 
 purchase_history = [""]
 

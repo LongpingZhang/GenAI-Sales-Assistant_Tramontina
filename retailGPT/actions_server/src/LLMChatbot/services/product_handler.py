@@ -4,9 +4,10 @@ from typing import List
 import pandasai as pai
 from pandasai_openai import OpenAI
 import os
+import pandas as pd
 
 import aiohttp
-from ..prompts import product_search_prompt
+from ..prompts import product_search_prompt, product_information_retrieval_prompt
 from ..schemas import Product
 from .database import Database
 from .llm_handler import LLMHandler
@@ -103,7 +104,7 @@ class ProductHandler:
         product_query: str,
         zipcode: str,
         session: aiohttp.ClientSession | None = None,
-    ) -> list[Product]:
+    ) -> pd.DataFrame:
         """Mocks the search engine for product recommendations.
 
         Args:
@@ -147,28 +148,21 @@ class ProductHandler:
         #     if product["product_name"].lower() in recommended_products:
         #         recommendation.append(product)
         
-        prompt = f"""
-        You are a product recommendation searcher for a delivery app for a convenience store. Your job is to find product recommendations available for the user based on a description, suggestion or context of what they want. Strictly follow these rules:
-
-        1 - You should recommend products based on the given description or context. If the user is not specific, try to infer the their needs and recommend the most suitable products.
-
-        2 - Analyze the products in the catalog and return only the names of those that potentially fit the user's demand. Return more than one product if necessary. Do not include the product type or price in the response, just the name.
-
-        3 - Only return a list of product names split by '\n', nothing else.
+        prompt = product_search_prompt.format(product_query=product_query)
         
-        Description of the desired product: "{product_query}".
-        """
         llm = OpenAI(api_token=os.environ.get("OPENAI_API_KEY", None))
         pai.config.set({"llm": llm})
         df = pai.read_csv("D:/retailGPT/retailGPT/datasets/TUSA_products_export.csv")
         llm_response = df.chat(prompt)
-        print("recommend:", llm_response.value)
-        recommendation = llm_response.value.split(", ")
+        recommendation = llm_response.value
 
         return recommendation[: ProductHandler._recommendation_max_size]
 
     @staticmethod
-    def _format_product_recommendation(raw_recommendation: list[Product]) -> str:
+    def _format_product_recommendation(
+        user_id: str,
+        raw_recommendation: pd.DataFrame
+    ) -> str:
         """Formats the product recommendation into a string.
 
         Args:
@@ -179,19 +173,48 @@ class ProductHandler:
 
         The formatted product recommendation.
         """
+        product_names = raw_recommendation["Label"].tolist()
+        formatted_recommendation = "\n".join(f"{i+1}. {product_names[i]}" for i in range(len(product_names)))
+        ProductHandler._add_recommended_product_data(
+            user_id, raw_recommendation
+        )
+        import pdb; pdb.set_trace()
+        return formatted_recommendation
+    
+    @staticmethod
+    async def _product_information_retriever(
+        user_id: str,
+        product_query: str,
+    ) -> str:
+        """Retrieves the information of a product.
 
-        # formatted_recommendation = ""
-        # for product in raw_recommendation:
-        #     product_price = round(product["full_price"], 2)
-        #     formatted_recommendation += (
-        #         f"{product['product_name']} - R${product_price} per unit\n"
-        #     )
+        Args:
 
-        # return formatted_recommendation
-        return raw_recommendation
+        user_id: The user's ID.
+        product_query: The user's query about the product.
+
+        Returns:
+
+        The product information.
+        """
+        # Load the product catalog into a DataFrame
+        user_data = Database.get_data(user_id)
+        df = pd.DataFrame(user_data["recommended_products"])
+
+        # Format the prompt for the LLM
+        prompt = product_information_retrieval_prompt.format(
+            product_query=product_query,
+        )
+
+        # Use pandas-ai to process the query
+        llm = OpenAI(api_token=os.environ.get("OPENAI_API_KEY", None))
+        pai.config.set({"llm": llm})
+        response = df.chat(prompt)
+
+        return response.value
 
     @staticmethod
-    def _add_recommended_product_data(user_id: str, product_data: dict) -> None:
+    def _add_recommended_product_data(user_id: str, product_data: pd.DataFrame) -> None:
         """Adds a new recommended product to the database that tracks the user's recommended products.
 
         Args:
@@ -209,7 +232,7 @@ class ProductHandler:
         Database.set_data(user_id, user_data)
 
     @staticmethod
-    def _get_recommendations_data(user_id: str) -> list[Product]:
+    def _get_recommendations_data(user_id: str) -> pd.DataFrame:
         """Gets all the data from products that were already recommended to the user.
 
         Args:
@@ -218,7 +241,7 @@ class ProductHandler:
 
         Returns:
 
-        List containing the recommended products' data stored in the database.
+        pd.DataFrame containing the recommended products' data stored in the database.
         """
 
         user_data = Database.get_data(user_id)
@@ -228,7 +251,7 @@ class ProductHandler:
             return []
 
     @staticmethod
-    def _get_product_data(user_id: str, product_name: str) -> dict | None:
+    def _get_product_data(user_id: str, product_name: str) -> pd.DataFrame | None:
         """Gets the data of a product using the recommendations in the user conversation.
 
         Args:
@@ -333,24 +356,20 @@ class ProductHandler:
 
         The product recommendation based on the user's demand.
         """
-
         search_output = await ProductHandler._mocked_search_engine(
             product_query, zipcode, session
         )
 
-        if not search_output:
+        if search_output.empty:
             return ProductHandler._product_not_found_message
 
-        for product in search_output:
-            ProductHandler._add_recommended_product_data(user_id, product)
+        # for product in search_output:
+        #     ProductHandler._add_recommended_product_data(user_id, product)
 
         formatted_recommendation = ProductHandler._format_product_recommendation(
-            search_output
+            user_id, search_output
         )
         
-        # convert list to string
-        formatted_recommendation = "\n".join(search_output)
-
-        print("final recommendation", formatted_recommendation)
+        import pdb; pdb.set_trace()
 
         return formatted_recommendation

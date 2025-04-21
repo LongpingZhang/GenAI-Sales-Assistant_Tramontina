@@ -1,6 +1,12 @@
 import json
-
+import pandas as pd
 import redis
+
+class DataFrameEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, pd.DataFrame):
+            return obj.to_dict(orient="records")
+        return super().default(obj)
 
 
 class Database:
@@ -18,7 +24,7 @@ class Database:
         user_id: The user's id.
         data: The user's data.
         """
-        data = json.dumps(data)
+        data = json.dumps(data, cls=DataFrameEncoder)
         Database._redis.set(user_id, data)
 
     @staticmethod
