@@ -66,6 +66,28 @@ class LLMChatbot:
         )
 
         return recommendation
+    
+    async def _product_information_retrieval(
+        user_id: str,
+        product_query: str,
+        session: aiohttp.ClientSession | None = None,
+    ) -> str:
+        """Retrieves product information based on the user's demand.
+
+        Args:
+            user_id (str): _description_
+            product_query (str): _description_
+            session (aiohttp.ClientSession | None, optional): _description_. Defaults to None.
+
+        Returns:
+            str: _description_
+        """
+
+        response = await ProductHandler._product_information_retriever(
+            user_id, product_query, session
+        )
+
+        return response
 
     @staticmethod
     def _edit_cart(user_id: str, operation: str, product: str, amount: str) -> str:
@@ -185,6 +207,7 @@ class LLMChatbot:
         """
 
         search_tool_calls = []
+        product_information_tool_calls = []
         sequential_tool_calls = []
         tasks = []
         output_messages = []
@@ -193,6 +216,8 @@ class LLMChatbot:
         for tool_call in tool_calls:
             if tool_call.function.name == "search_product_recommendation":
                 search_tool_calls.append(tool_call)
+            elif tool_call.function.name == "product_information_retrieval":
+                product_information_tool_calls.append(tool_call)
             else:
                 sequential_tool_calls.append(tool_call)
 
@@ -208,6 +233,30 @@ class LLMChatbot:
                             user_id,
                             function_arguments["product_query"],
                             user_cep,
+                            session
+                        )
+                    )
+                    tasks.append(task)
+                    call_ids.append(call_id)
+
+                results = await asyncio.gather(*tasks)
+
+                for result, id in zip(results, call_ids):
+                    output_messages.append(
+                        {"role": "tool", "content": result, "tool_call_id": id}
+                    )
+                  
+        async with aiohttp.ClientSession() as session:
+              
+            if product_information_tool_calls:
+                for call in product_information_tool_calls:
+
+                    call_id = call.id
+                    function_arguments = json.loads(call.function.arguments)
+                    task = asyncio.create_task(
+                        LLMChatbot._product_information_retrieval(
+                            user_id,
+                            function_arguments["product_query"],
                             session
                         )
                     )

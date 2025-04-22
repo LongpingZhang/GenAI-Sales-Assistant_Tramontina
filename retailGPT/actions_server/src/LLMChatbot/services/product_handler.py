@@ -148,13 +148,13 @@ class ProductHandler:
         ProductHandler._add_recommended_product_data(
             user_id, raw_recommendation
         )
-        import pdb; pdb.set_trace()
         return formatted_recommendation
     
     @staticmethod
     async def _product_information_retriever(
         user_id: str,
         product_query: str,
+        session: aiohttp.ClientSession | None = None,
     ) -> str:
         """Retrieves the information of a product.
 
@@ -162,6 +162,7 @@ class ProductHandler:
 
         user_id: The user's ID.
         product_query: The user's query about the product.
+        session: The aiohttp ClientSession used for concurrent chatting.
 
         Returns:
 
@@ -340,6 +341,6 @@ class ProductHandler:
             user_id, search_output
         )
         
-        import pdb; pdb.set_trace()
+        # import pdb; pdb.set_trace()
 
         return formatted_recommendation

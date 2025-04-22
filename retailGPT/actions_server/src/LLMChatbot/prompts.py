@@ -78,6 +78,23 @@ chatbot_prompt_tools = [
     {
         "type": "function",
         "function": {
+            "name": "product_information_retrieval",
+            "description": "Answer any follow-up questions about the retrieved products based on a description of what the user wants. This includes questions about price, materials, compatibility, safety, warranty, return policies, or any other specific information.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "product_query": {
+                        "type": "string",
+                        "description": "Description of a follow-up question about the retrieved products, e.g. 'What are the available flavors?'",
+                    }
+                },
+                "required": ["product_query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "edit_cart",
             "description": "Make a new edit to the user's shopping cart, being able to only add or remove products. Consider that this operation is cumulative, i.e., with each call, the operation is performed on the cart resulting from the previous operation.",
             "parameters": {
@@ -125,7 +142,7 @@ You are a sales assistant for the Tramontina e-commerce website. Your job is to 
 
 3 - Product names can be in upper or lower case, so be careful with the case sensitivity.
 
-4 - Always answer the user's questions clearly and concisely.
+4 - Always return your response in a string format, and answer the user's questions clearly and concisely.
 
 The user's question is: "{product_query}".
 """
