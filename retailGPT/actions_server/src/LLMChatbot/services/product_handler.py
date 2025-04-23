@@ -122,8 +122,19 @@ class ProductHandler:
         
         llm = OpenAI(api_token=os.environ.get("OPENAI_API_KEY", None))
         pai.config.set({"llm": llm})
-        df = pai.read_csv("D:/retailGPT/retailGPT/datasets/TUSA_products_export.csv")
-        llm_response = df.chat(prompt)
+        file = pai.read_csv("D:/retailGPT/retailGPT/datasets/TUSA_products_export.csv")
+
+        #   schema requires modification of ".conda\envs\commerce\lib\site-packages\pandasai\data_loader\local_loader.py" - execute_query
+
+        # df = pai.create(
+        #     path="tusa/products-catalog",
+        #     df=file,
+        #     description="TUSA product catalog export including product specs, packaging, and marketing details",
+        #     columns=TUSA_schema,
+        # )
+        # df = pai.load("tusa/products-catalog")
+        
+        llm_response = file.chat(prompt)
         recommendation = llm_response.value
 
         return recommendation[: ProductHandler._recommendation_max_size]
@@ -170,8 +181,7 @@ class ProductHandler:
         """
         # Load the product catalog into a DataFrame
         user_data = Database.get_data(user_id)
-        df = pai.SmartDataframe(pd.DataFrame(user_data["recommended_products"][-1]))
-
+        file = pai.SmartDataframe(pd.DataFrame(user_data["recommended_products"][-1]))
         # Format the prompt for the LLM
         prompt = product_information_retrieval_prompt.format(
             product_query=product_query,
@@ -180,7 +190,7 @@ class ProductHandler:
         # Use pandas-ai to process the query
         llm = OpenAI(api_token=os.environ.get("OPENAI_API_KEY", None))
         pai.config.set({"llm": llm})
-        response = df.chat(prompt)
+        response = file.chat(prompt)
 
         return response.value
 
