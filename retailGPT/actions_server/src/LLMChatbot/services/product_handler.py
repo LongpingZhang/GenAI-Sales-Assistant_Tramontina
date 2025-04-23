@@ -15,6 +15,11 @@ from .llm_handler import LLMHandler
 
 class ProductHandler:
     """Handles the product recommendation based on the user's demand."""
+    _tramontina_products_path: str = (  
+        Path(__file__).resolve().parent.parent.parent.parent.parent
+        / "datasets"
+        / "TUSA_products_export.csv"
+    )
 
     _mocked_products_path: str = (
         Path(__file__).resolve().parent.parent.parent.parent.parent
@@ -122,7 +127,7 @@ class ProductHandler:
         
         llm = OpenAI(api_token=os.environ.get("OPENAI_API_KEY", None))
         pai.config.set({"llm": llm})
-        file = pai.read_csv("D:/retailGPT/retailGPT/datasets/TUSA_products_export.csv")
+        file = pai.read_csv(ProductHandler._tramontina_products_path)
 
         #   schema requires modification of ".conda\envs\commerce\lib\site-packages\pandasai\data_loader\local_loader.py" - execute_query
 
