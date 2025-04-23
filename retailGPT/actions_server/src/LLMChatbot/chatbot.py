@@ -449,12 +449,12 @@ class LLMChatbot:
                 ChatCompletionMessageToolCall(**tool_call) for tool_call in tool_calls
             ]
 
-            if user_cep is None:
-                MemoryHandler.add_cached_tool_calls(user_id, tool_calls)
-                response = LLMChatbot._cache_warning_cep
-                if is_of_legal_age is None:
-                    response = LLMChatbot._cache_warning_cep_age
-                return LLMChatbot._response_post_processing(user_id, response)
+            # if user_cep is None:
+            #     MemoryHandler.add_cached_tool_calls(user_id, tool_calls)
+            #     response = LLMChatbot._cache_warning_cep
+            #     if is_of_legal_age is None:
+            #         response = LLMChatbot._cache_warning_cep_age
+            #     return LLMChatbot._response_post_processing(user_id, response)
 
             # Prints the tool calls for debugging purposes
             print(

@@ -168,10 +168,10 @@ class LLMProcessing(Action):
         message = tracker.latest_message.get("text")
         user_id = tracker.sender_id
 
-        # Checks if we are still before starting the initial form:
-        if tracker.active_loop is None and is_legal_age is None:
-            greeting = domain["responses"]["utter_ask_legal_age"][0]["text"]
-            dispatcher.utter_message(text=greeting)
+        # # Checks if we are still before starting the initial form:
+        # if tracker.active_loop is None and is_legal_age is None:
+        #     greeting = domain["responses"]["utter_ask_legal_age"][0]["text"]
+        #     dispatcher.utter_message(text=greeting)
 
         responses = await LLMChatbot.get_response(
             user_id, zipcode, message, is_legal_age
@@ -179,8 +179,8 @@ class LLMProcessing(Action):
 
         return_responses(responses, dispatcher)
 
-        if zipcode is None or is_legal_age is None:
-            return [FollowupAction("zipcode_form"), ActiveLoop("zipcode_form")]
+        # if zipcode is None or is_legal_age is None:
+        #     return [FollowupAction("zipcode_form"), ActiveLoop("zipcode_form")]
         if CartHandler.get_should_finish_purchase(user_id):
             CartHandler.set_should_finish_purchase(user_id, False)
             return [
@@ -204,8 +204,8 @@ class ActionDefaultFallback(Action):
 
         zipcode = tracker.get_slot("zipcode")
 
-        if zipcode is None:
-            return [FollowupAction("zipcode_form"), ActiveLoop("zipcode_form")]
+        # if zipcode is None:
+        #     return [FollowupAction("zipcode_form"), ActiveLoop("zipcode_form")]
 
         if form is not None:
             return [FollowupAction(form), ActiveLoop(form)]

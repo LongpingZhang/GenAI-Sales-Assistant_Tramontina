@@ -38,6 +38,7 @@ class ProductHandler:
     )
     _recommendation_max_size: int = 5
 
+    # The function is no longer used after integrating PandasAI.
     @staticmethod
     def _get_product_catalog(zipcode) -> str:
         """Gets the product catalog available in the user location from the mocked products dataset.
@@ -49,15 +50,16 @@ class ProductHandler:
         """
 
         catalog_string = ""
-        if zipcode[0] == "0":
-            return catalog_string
+        # if zipcode[0] == "0":
+        #     return catalog_string
 
         with open(ProductHandler._mocked_products_path, "r") as file:
             mocked_products_dataset = json.load(file)
             products = mocked_products_dataset["products"]
 
             for index, product in enumerate(products):
-                if zipcode[0] == "9" and index % 3 > 0:
+                # if zipcode[0] == "9" and index % 3 > 0:
+                if index % 3 > 0:
                     continue
                 name = product["product_name"]
                 unit_price = round(product["full_price"], 2)
@@ -98,7 +100,10 @@ class ProductHandler:
 
         purchase_history_dataset = ProductHandler._get_purchase_history_dataset()
 
-        index = int(zipcode[-1])
+        # TODO: Implement a real purchase history dataset.
+        # index = int(zipcode[-1])
+        index = 0
+        
         if index >= len(purchase_history_dataset):
             return ""
 
