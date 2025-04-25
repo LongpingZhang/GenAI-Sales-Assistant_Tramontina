@@ -2,16 +2,16 @@
 services:
   rasa:
     build:
-      context: .
-      dockerfile: retailGPT/Dockerfile.rasa
+      context: ./retailGPT
+      dockerfile: Dockerfile.rasa
     restart: unless-stopped
     ports:
       - "5005:5005"
 
   actions:
     build:
-      context: .
-      dockerfile: retailGPT/Dockerfile.actions
+      context: ./retailGPT
+      dockerfile: Dockerfile.actions
     environment:
       # - AZURE_OPENAI_API_KEY
       # - AZURE_API_KEY 
