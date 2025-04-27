@@ -159,7 +159,7 @@ class ProductHandler:
         """
         # Load the product catalog into a DataFrame
         user_data = Database.get_data(user_id)
-        file = pai.SmartDataframe(pd.DataFrame(user_data["recommended_products"][-1]))
+        file = pai.SmartDataframe(pd.DataFrame(user_data["recommended_products"]))
         # Format the prompt for the LLM
         prompt = product_information_retrieval_prompt.format(
             product_query=product_query,
