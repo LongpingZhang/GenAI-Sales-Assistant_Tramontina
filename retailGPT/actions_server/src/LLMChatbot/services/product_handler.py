@@ -39,33 +39,6 @@ class ProductHandler:
     _recommendation_max_size: int = 5
 
     @staticmethod
-    def _get_product_catalog(zipcode) -> str:
-        """Gets the product catalog available in the user location from the mocked products dataset.
-        Only considers the first digit of the zipcode to determine the catalog.
-
-        Returns:
-
-        The product catalog.
-        """
-
-        catalog_string = ""
-        if zipcode[0] == "0":
-            return catalog_string
-
-        with open(ProductHandler._mocked_products_path, "r") as file:
-            mocked_products_dataset = json.load(file)
-            products = mocked_products_dataset["products"]
-
-            for index, product in enumerate(products):
-                if zipcode[0] == "9" and index % 3 > 0:
-                    continue
-                name = product["product_name"]
-                unit_price = round(product["full_price"], 2)
-                catalog_string += f"Name: {name} - Price: R${unit_price}\n"
-
-        return catalog_string
-
-    @staticmethod
     def _get_purchase_history_dataset() -> List[str]:
         """Gets the user purchase history dataset.
 
@@ -211,9 +184,12 @@ class ProductHandler:
         user_data = Database.get_data(user_id)
 
         if "recommended_products" in user_data:
-            user_data["recommended_products"].append(product_data)
+            current_recommendations = pd.DataFrame(user_data["recommended_products"])
+            current_recommendations = pd.concat(
+                [current_recommendations, product_data], ignore_index=True
+            ).drop_duplicates()
         else:
-            user_data["recommended_products"] = [product_data]
+            user_data["recommended_products"] = product_data
 
         Database.set_data(user_id, user_data)
 
@@ -251,10 +227,12 @@ class ProductHandler:
         """
 
         recommended_products = ProductHandler._get_recommendations_data(user_id)
+        recommended_products = pd.DataFrame(recommended_products)
 
-        for product in recommended_products:
-            if product["product_name"].lower() == product_name.lower():
-                return product
+        product = recommended_products[recommended_products["Label"] == product_name]
+        if not product.empty:
+            product_data = product.iloc[0].to_dict()
+            return product_data
 
         return None
 
@@ -293,8 +271,16 @@ class ProductHandler:
         product_data = ProductHandler._get_product_data(user_id, product_name)
 
         if product_data is not None:
-            product_price = round(product_data["full_price"], 2)
-            return product_price
+            try:
+                product_price = round(product_data["Manufacturer Suggested Retail Price"], 2)
+                return product_price
+            except KeyError:
+                try:
+                    product_price = round(product_data["Minimum Advertised Price"], 2)
+                    return product_price
+                except KeyError:
+                    print(f"Error: Price not found in product data for {product_data}.")
+                    return None
 
         return None
 
@@ -315,9 +301,10 @@ class ProductHandler:
         product_data = ProductHandler._get_product_data(user_id, product_name)
 
         if product_data is not None:
-            product_volume = round(
-                100 * product_data["product_volume_in_hectoliters"], 3
-            )
+            # product_volume = round(
+            #     100 * product_data["D2C - Volume (qt.)"], 3
+            # )
+            product_volume = 1.000
             return product_volume
 
         return None
