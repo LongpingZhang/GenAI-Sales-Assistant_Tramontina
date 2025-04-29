@@ -149,6 +149,38 @@ class ProcessCachedUserDemands(Action):
             print(f"Error generating responses from cache: {e}")
         return [FollowupAction("action_listen")]
 
+# class ListSubcategories(Action):
+#     def name(self) -> Text:
+#         return "list_subcategories"
+
+#     def run(
+#         self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]
+#     ) -> List[Dict[Text, Any]]:
+#         # Retrieve the selected category from the slot
+#         category = tracker.get_slot("category")
+
+#         # Define the mapping of categories to subcategories
+#         categories = {
+#             "cookware": ["fry pans", "sauce pans", "dutch ovens", "skillets", "grill pans", "stock pots", "braiser", "saute pans", "cookware sets"],
+#             "bakeware": ["baking dishes", "roasting pans", "bakeware sets"],
+#             "kitchen tools": ["utensils", "mixing bowls", "graters"],
+#             "storage & organization": ["food storage containers", "trash cans"],
+#             "specialty cookware": ["dosa tawa", "kadai", "paniyarrakal"]
+#         }
+
+#         # Check if the category is valid and retrieve its subcategories
+#         if category and category.lower() in categories:
+#             subcategories = categories[category.lower()]
+#             subcategories_text = ", ".join(subcategories)
+#             dispatcher.utter_message(
+#                 text=f"What kind of {category} do you want to buy? We have {subcategories_text}."
+#             )
+#         else:
+#             dispatcher.utter_message(
+#                 text="Sorry, I couldn't find subcategories for the selected category. Please choose a valid category."
+#             )
+
+#         return []
 
 class LLMProcessing(Action):
     """Processes the user's message and returns a response, using a LLM-based approach."""
@@ -165,13 +197,29 @@ class LLMProcessing(Action):
 
         zipcode = tracker.get_slot("zipcode")
         is_legal_age = tracker.get_slot("legal_age")
+        # subcategory = tracker.get_slot("subcategory")
         message = tracker.latest_message.get("text")
+
+        # # Boolean value that indicates whether slot info (e.g. subcategory) has been included in any previous message related to the product search.
+        # # False: product search was not called, so collate slots to call product search
+        # # True: product search was called, so the message for followup can be sent to the LLM directly
+        # is_message_augmented = tracker.get_slot("message_augmented")
         user_id = tracker.sender_id
 
         # # Checks if we are still before starting the initial form:
         # if tracker.active_loop is None and is_legal_age is None:
         #     greeting = domain["responses"]["utter_ask_legal_age"][0]["text"]
         #     dispatcher.utter_message(text=greeting)
+
+        # # If the product search has not been called and the intended subcategory slot is provided, 
+        # # then assemble collected slots into the message and perform product search.
+        # if not is_message_augmented and subcategory is not None:
+        #     message_augmented = f'''
+        #         The user wants to buy a product. Here are some details:
+                
+        #         Category: {subcategory}.
+        #     '''
+        #     message = message_augmented
 
         responses = await LLMChatbot.get_response(
             user_id, zipcode, message, is_legal_age
@@ -187,6 +235,13 @@ class LLMProcessing(Action):
                 FollowupAction("payment_method_form"),
                 ActiveLoop("payment_method_form"),
             ]
+        
+        # if not is_message_augmented:
+        #     return [
+        #         SlotSet("message_augmented", True), # Mark that the message has been augmented for product search, so that following messages can be sent directly to the LLM.
+        #         FollowupAction("action_listen")
+        #     ]
+        # else:
         return [FollowupAction("action_listen")]
 
 
