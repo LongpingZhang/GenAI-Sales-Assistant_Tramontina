@@ -1,0 +1,12 @@
+FROM rasa/rasa:3.6.18-full
+
+WORKDIR /app
+COPY ./ /app
+
+USER root
+RUN pip install poetry==1.7.1 && \
+    poetry install --no-dev --no-root
+RUN python -m spacy download en_core_web_lg
+
+User 1001
+CMD ["run", "--enable-api", "--cors", "*"]

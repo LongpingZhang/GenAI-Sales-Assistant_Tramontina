@@ -2,8 +2,8 @@
 services:
   rasa:
     build:
-      context: ./retailGPT
-      dockerfile: Dockerfile.rasa
+      context: ./retailGPT/rasa_chatbot
+      dockerfile: ../Dockerfile.rasa
     restart: unless-stopped
     ports:
       - "5005:5005"
