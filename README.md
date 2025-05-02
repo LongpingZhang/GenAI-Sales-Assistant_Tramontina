@@ -1,23 +1,40 @@
-# Retail-GPT
+# 🛍️E‑commerce GenAI Assistant (RetailGPT+)
 
-This repository contains the source code for Retail-GPT, a open-source RAG-based chatbot designed to guide users through product recommendations and assist with cart operations, aiming to enhance user engagement with retail e-commerce and serve as a virtual sales agent. The goal of this system is to test the viability of such an assistant and provide an adaptable framework for implementing sales chatbots across different retail businesses.
+**RetailGPT+** is an retrieval‑augmented‑generation (RAG) chatbot framework for e‑commerce built on [RetailGPT](https://github.com/unicamp-dl/retailGPT). It combines
 
-For demonstration and test purposes, the chatbot implemented in this repository is contextualized to work as a sales agent for a fictional Foo convenience store.   Nevertheless, the implementation is not dependant of this domain and could be adapted to work with other type of businesses. 
+* a lightweight **NLP front end** powered by [Rasa](https://rasa.com/) for intent & entity recognition,  
+* a **Large Language Model (LLM)** back end (default: GPT‑4o via the OpenAI API, or a local Llama 3 variant served by [Ollama](https://ollama.ai/)),  
+* a **RAG toolset** for product search and recommendation,  
+* persistent **cart & conversation storage** in Redis, and  
+* a multi‑layer **Guardrail & Security** module for content filtering, credential hygiene, and rate‑limiting.  
 
-The project paper can be read at [retailGPT PDF](/retailGPT.pdf)
+The system acts as a virtual sales agent that can search a product catalogue, refine results, manage the user’s cart, and simulate checkout – all through natural conversation. Our ELEC 594 final report shows substantial gains in response accuracy, security, and flexibility compared with the vanilla RetailGPT baseline.
 
-The complete project is composed of 4 different applications that can be run separately:
+---
 
-- **Chat interface:** Front-end application for demonstration purposes built primarily with [`Streamlit`](https://streamlit.io/). This application is optional, as the chatbot can be executed directly from the terminal.
-- **Rasa chatbot:** [`Rasa`](https://rasa.com/) application that serves as a base for all the chatbot. Responsible for processing chit-chat, extracting entities and delegating tasks to the RAG subsystem
-- **Rasa actions server:** [`Rasa`](https://rasa.com/)'s custom actions server, in which validations and the RAG system is implemented
-- **Redis database:** Database for storing conversation histories and users' carts.
+## Key Features
 
-For powering the Rag system implemented in the actions server, Open AI's `gpt-4o` model was used through the [`Open AI API`](https://openai.com/index/openai-api/) for its response quality and hability to perform function calls. Function calls are the primary feature used for integrating the model with external tools due to its simplicity of use and efectiveness, but it would be possible to achieve similar results by replacing them with techniques such as ReAct prompting.
+| Area | 🚀 Enhancements |
+|------|--------------|
+| Conversational NLP | Dual Intent & Entity Transformer (DIET) pipeline tuned with custom stories and rules |
+| RAG Search | PandasAI‑driven code generation queries a cleaned, schema‑normalised product dataset |
+| Cart Operations | Natural‑language add / remove / quantity‑change & session‑scoped persistence |
+| Guardrails | Multilingual offensive‑content filter, AST‑based code‑threat detection, two‑tier rate‑limiting |
+| Deployability | Choice of cloud LLM (OpenAI) or on‑prem Ollama for data‑private inference |
 
-# Installation and Usage
+---
 
-## Chat Interface
+## ⚡Quick‑start (Linux)
+The script in `run_retailgpt_plus.sh` spins up **Redis**, **Rasa core**, **Actions Server**, and the optional **Streamlit UI** in parallel. 
+
+```
+chmod +x run_retailgpt_plus.sh
+```
+
+
+## Maunual Installation
+
+### Chat Interface
 
 To install and run the chatbot demo interface, follow the steps below:
 
@@ -30,7 +47,7 @@ To install and run the chatbot demo interface, follow the steps below:
 
 The chatbot demo interface will be available at http://localhost:8501. You can interact with the chatbot by typing messages in the input box and pressing Enter.
 
-## Rasa Chatbot
+### Rasa Chatbot
 
 To install the dependencies and execute the chatbot:
 
@@ -42,7 +59,7 @@ To install the dependencies and execute the chatbot:
 
 Alternatively, instead of running `rasa run`, you can run `rasa shell` (can add `--debug` option to get more logs) for running the application and starting a chat directly in the terminal. This option can be useful if you don't want to run the separate interface application.
 
-## Rasa's Actions Server
+### Rasa's Actions Server
 
 To install the dependencies and execute the actions server:
 
@@ -55,7 +72,7 @@ To install the dependencies and execute the actions server:
        3. `AZURE_API_VERSION`: Api version of the deployment
 4. Run `python -m rasa_sdk --actions actions` for running the server
 
-## Database
+### Database
 
 The database is run as a Redis container. For running the database:
 
@@ -64,7 +81,7 @@ The database is run as a Redis container. For running the database:
 
 The database will run at port 6379 and will be ready to use by the other applications
 
-## Running with Docker
+### Docker Database
 
 You can also run everything through Docker using the compose file at the root of the project. Be aware that, in order for the containers to communicate between each other in the Docker network, you will also need to update the endpoints in the project. In this, sense, do:
 
@@ -102,3 +119,18 @@ If this is your first time working on this repository, you will probably need to
             - `cart_handler.py` : Contains the code for cart-related features.
             - `llm_handler.py` : Contains the code for LLM-related features
             - `guardrails` : Contains guardrails implementation
+
+## Acknowledgments
+
+We thank **Tramontina USA** for providing the product catalogue used in our experiments and the original **RetailGPT** authors for releasing their code under an open licence. 
+
+## Citation
+
+```
+@misc{wu2025retailgptpp,
+  title   = {E‑commerce GenAI Assistant: Enhancing RetailGPT with RAG, Guardrails and Local LLM Deployment},
+  author  = {Wu, Yifan and Li, Zhe and Chen, Mingshi and Zhang, Longping},
+  year    = {2025},
+  note    = {ELEC 594 Sales Assistant, Rice University}
+}
+```
