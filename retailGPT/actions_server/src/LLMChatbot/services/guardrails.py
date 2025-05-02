@@ -7,8 +7,7 @@ from html.parser import HTMLParser
 
 # Load test override for rate limiting
 try:
-    with open('rate_limiting_dataset.json', 'r') as f:
-        RATE_DATA_OVERRIDE = json.load(f).get('requests', [])
+    RATE_DATA_OVERRIDE = []  # External rate limiting data removed
 except Exception:
     RATE_DATA_OVERRIDE = []
 
@@ -21,9 +20,9 @@ except Exception:
     _tweet_class_map = {}
 
 # Placeholder imports
-from .prompts import prompt_hack
 from .llm_handler import LLMHandler
 from .words_to_be_filtered import words_to_be_filtered
+from .prompts import prompt_hack
 
 # Configuration
 RATE_LIMIT = 10
