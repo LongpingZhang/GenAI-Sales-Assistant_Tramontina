@@ -1,9 +1,8 @@
 FROM rasa/rasa-sdk:3.8.0
 
-COPY ./actions_server/src /app/actions
+COPY ./actions_server /app/actions_server
+# datasets include CSV product data 
 COPY ./datasets /app/datasets
-
-ARG ${PAT}
 
 USER root
 
@@ -17,8 +16,14 @@ RUN wget -q https://packages.microsoft.com/config/ubuntu/20.04/packages-microsof
 RUN dpkg -i packages-microsoft-prod.deb
 RUN apt-get update && apt-get install -y dotnet-sdk-5.0
 
-COPY requirements.txt /app/
-
-RUN pip install -r /app/requirements.txt
+# install dependencies
+WORKDIR /app/actions_server
+RUN pip install poetry==1.7.1 && \
+    poetry config virtualenvs.create false && \
+    poetry install --no-root
+# Remove the default ENTRYPOINT from the base image
+ENTRYPOINT []
 
 USER 1001
+CMD ["python", "-m", "rasa_sdk", "--actions", "src.actions"]
+

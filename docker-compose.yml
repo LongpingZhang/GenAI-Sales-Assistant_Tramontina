@@ -2,25 +2,35 @@
 services:
   rasa:
     build:
-      context: .
-      dockerfile: retailGPT/Dockerfile.rasa
+      context: ./retailGPT/rasa_chatbot
+      dockerfile: Dockerfile.rasa
+    environment:
+      - ACTIONS_ENDPOINT_URL
     restart: unless-stopped
+    ports:
+      - "5005:5005"
 
   actions:
     build:
-      context: .
-      dockerfile: retailGPT/Dockerfile.actions
+      context: ./retailGPT
+      dockerfile: actions_server/Dockerfile.actions
     environment:
-      - AZURE_OPENAI_API_KEY
-      - AZURE_API_KEY 
-      - OPENAI_API_KEY 
-      - AZURE_LANGUAGE_KEY
+      - REDIS_HOST
+      # - AZURE_OPENAI_API_KEY
+      # - AZURE_API_KEY 
+      - OPENAI_API_KEY
+      # - AZURE_LANGUAGE_KEY
     restart: unless-stopped
+    ports:
+      - "5055:5055"
 
   demo:
     build:
-      context: .
-      dockerfile: chat_interface/Dockerfile
+      context: ./chat_interface
+      dockerfile: Dockerfile
+    environment:
+      - RASA_HOST
+      - REDIS_HOST
     ports:
       - "8501:8501"
     restart: unless-stopped

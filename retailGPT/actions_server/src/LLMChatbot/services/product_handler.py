@@ -38,35 +38,6 @@ class ProductHandler:
     )
     _recommendation_max_size: int = 5
 
-    # The function is no longer used after integrating PandasAI.
-    @staticmethod
-    def _get_product_catalog(zipcode) -> str:
-        """Gets the product catalog available in the user location from the mocked products dataset.
-        Only considers the first digit of the zipcode to determine the catalog.
-
-        Returns:
-
-        The product catalog.
-        """
-
-        catalog_string = ""
-        # if zipcode[0] == "0":
-        #     return catalog_string
-
-        with open(ProductHandler._mocked_products_path, "r") as file:
-            mocked_products_dataset = json.load(file)
-            products = mocked_products_dataset["products"]
-
-            for index, product in enumerate(products):
-                # if zipcode[0] == "9" and index % 3 > 0:
-                if index % 3 > 0:
-                    continue
-                name = product["product_name"]
-                unit_price = round(product["full_price"], 2)
-                catalog_string += f"Name: {name} - Price: R${unit_price}\n"
-
-        return catalog_string
-
     @staticmethod
     def _get_purchase_history_dataset() -> List[str]:
         """Gets the user purchase history dataset.
@@ -132,9 +103,19 @@ class ProductHandler:
         
         llm = OpenAI(api_token=os.environ.get("OPENAI_API_KEY", None))
         pai.config.set({"llm": llm})
-        df = pai.read_csv(ProductHandler._tramontina_products_path)
-        # df = pai.read_csv("D:/retailGPT/retailGPT/datasets/TUSA_products_export.csv")
-        llm_response = df.chat(prompt)
+        file = pai.read_csv(ProductHandler._tramontina_products_path)
+
+        #   schema requires modification of ".conda\envs\commerce\lib\site-packages\pandasai\data_loader\local_loader.py" - execute_query
+
+        # df = pai.create(
+        #     path="tusa/products-catalog",
+        #     df=file,
+        #     description="TUSA product catalog export including product specs, packaging, and marketing details",
+        #     columns=TUSA_schema,
+        # )
+        # df = pai.load("tusa/products-catalog")
+        
+        llm_response = file.chat(prompt)
         recommendation = llm_response.value
 
         return recommendation[: ProductHandler._recommendation_max_size]
@@ -181,8 +162,7 @@ class ProductHandler:
         """
         # Load the product catalog into a DataFrame
         user_data = Database.get_data(user_id)
-        df = pai.SmartDataframe(pd.DataFrame(user_data["recommended_products"][-1]))
-
+        file = pai.SmartDataframe(pd.DataFrame(user_data["recommended_products"]))
         # Format the prompt for the LLM
         prompt = product_information_retrieval_prompt.format(
             product_query=product_query,
@@ -191,7 +171,7 @@ class ProductHandler:
         # Use pandas-ai to process the query
         llm = OpenAI(api_token=os.environ.get("OPENAI_API_KEY", None))
         pai.config.set({"llm": llm})
-        response = df.chat(prompt)
+        response = file.chat(prompt)
 
         return response.value
 
@@ -207,9 +187,12 @@ class ProductHandler:
         user_data = Database.get_data(user_id)
 
         if "recommended_products" in user_data:
-            user_data["recommended_products"].append(product_data)
+            current_recommendations = pd.DataFrame(user_data["recommended_products"])
+            current_recommendations = pd.concat(
+                [current_recommendations, product_data], ignore_index=True
+            ).drop_duplicates()
         else:
-            user_data["recommended_products"] = [product_data]
+            user_data["recommended_products"] = product_data
 
         Database.set_data(user_id, user_data)
 
@@ -247,10 +230,12 @@ class ProductHandler:
         """
 
         recommended_products = ProductHandler._get_recommendations_data(user_id)
+        recommended_products = pd.DataFrame(recommended_products)
 
-        for product in recommended_products:
-            if product["product_name"].lower() == product_name.lower():
-                return product
+        product = recommended_products[recommended_products["Label"] == product_name]
+        if not product.empty:
+            product_data = product.iloc[0].to_dict()
+            return product_data
 
         return None
 
@@ -289,8 +274,16 @@ class ProductHandler:
         product_data = ProductHandler._get_product_data(user_id, product_name)
 
         if product_data is not None:
-            product_price = round(product_data["full_price"], 2)
-            return product_price
+            try:
+                product_price = round(product_data["Manufacturer Suggested Retail Price"], 2)
+                return product_price
+            except KeyError:
+                try:
+                    product_price = round(product_data["Minimum Advertised Price"], 2)
+                    return product_price
+                except KeyError:
+                    print(f"Error: Price not found in product data for {product_data}.")
+                    return None
 
         return None
 
@@ -311,9 +304,10 @@ class ProductHandler:
         product_data = ProductHandler._get_product_data(user_id, product_name)
 
         if product_data is not None:
-            product_volume = round(
-                100 * product_data["product_volume_in_hectoliters"], 3
-            )
+            # product_volume = round(
+            #     100 * product_data["D2C - Volume (qt.)"], 3
+            # )
+            product_volume = 1.000
             return product_volume
 
         return None

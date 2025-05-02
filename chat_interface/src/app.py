@@ -30,6 +30,8 @@ def process_reset_button_click() -> None:
     """Resets the chatbot conversation."""
     st.session_state.pop("messages", None)
     reset_chatbot_conversation(st.session_state["conversation_id"])
+    # refresh the page to remove the messages from the chat window
+    st.experimental_rerun()
 
 
 with st.sidebar:

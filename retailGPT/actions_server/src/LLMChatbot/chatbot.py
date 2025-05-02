@@ -157,6 +157,7 @@ class LLMChatbot:
                 operation = function_arguments["operation"]
                 product = function_arguments["product"]
                 amount = function_arguments["amount"]
+                print("amount: ", amount)
 
                 if (
                     operation == "add"

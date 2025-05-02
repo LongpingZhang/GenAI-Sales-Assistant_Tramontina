@@ -1,4 +1,5 @@
 import json
+import os
 import pandas as pd
 import redis
 
@@ -11,8 +12,8 @@ class DataFrameEncoder(json.JSONEncoder):
 
 class Database:
     """Class that handles the interaction with the database."""
-
-    _redis = redis.Redis(host="localhost", port=6379, decode_responses=True)
+    redis_host = os.getenv("REDIS_HOST", "localhost")
+    _redis = redis.Redis(host=redis_host, port=6379, decode_responses=True)
 
     @staticmethod
     def set_data(user_id: str, data: dict) -> None:
