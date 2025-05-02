@@ -10,4 +10,4 @@ RUN poetry install --without dev
 
 EXPOSE 8501
 
-CMD ["poetry", "run", "python", "-m", "streamlit", "run", "app.py"]
+CMD ["poetry", "run", "python", "-m", "streamlit", "run", "app.py", "--server.address=0.0.0.0"]
