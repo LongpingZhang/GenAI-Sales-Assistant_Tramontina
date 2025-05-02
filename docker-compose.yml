@@ -13,9 +13,10 @@ services:
       context: ./retailGPT
       dockerfile: actions_server/Dockerfile.actions
     environment:
+      - REDIS_HOST
       # - AZURE_OPENAI_API_KEY
       # - AZURE_API_KEY 
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_API_KEY
       # - AZURE_LANGUAGE_KEY
     restart: unless-stopped
     ports:
@@ -23,8 +24,11 @@ services:
 
   demo:
     build:
-      context: .
-      dockerfile: chat_interface/Dockerfile
+      context: ./chat_interface
+      dockerfile: Dockerfile
+    environment:
+      - RASA_HOST
+      - REDIS_HOST
     ports:
       - "8501:8501"
     restart: unless-stopped
