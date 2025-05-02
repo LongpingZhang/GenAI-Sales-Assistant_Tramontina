@@ -22,7 +22,7 @@ The deployment also included setting up environment variables and auto-start con
 - `.env.aws`: define environment variables used in `docker-compose.yml`
     - `OPENAI_API_KEY`: for the GPT model used in Actions Server
     - `RASA_HOST`: `http://rasa:5005`
-    - `ACTIONS_HOST`: `actions`
+    - `ACTIONS_ENDPOINT_URL`: `http://actions:5055/webhook`
     - `REDIS_HOST`: `database`
 
 **Note**: 

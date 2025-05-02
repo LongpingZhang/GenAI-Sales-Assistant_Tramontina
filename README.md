@@ -33,6 +33,8 @@ The script in `run_retailgpt_plus.sh` spins up **Redis**, **Rasa core**, **Actio
 chmod +x run_retailgpt_plus.sh
 ```
 
+**Note**: Before running the script, check `retailGPT/rasa_chatbot/endpoints.yml` and set endpoint to be `http://localhost:5055/webhook`.
+
 
 ## Maunual Installation
 
@@ -57,7 +59,8 @@ To install the dependencies and execute the chatbot:
 2. Run `poetry install` to install the dependencies in your current active environment (using a separate python environment is advisable)
 3. Run `python -m spacy download en_core_web_lg` to download the [`spacy`](https://spacy.io/) model used
 4. Run `rasa train` for training the model
-5. Run `rasa run` if you want to run the application as an API.
+5. Check `retailGPT/rasa_chatbot/endpoints.yml` and set endpoint to be `http://localhost:5055/webhook` for deployment without Docker.
+6. Run `rasa run` if you want to run the application as an API.
 
 Alternatively, instead of running `rasa run`, you can run `rasa shell` (can add `--debug` option to get more logs) for running the application and starting a chat directly in the terminal. This option can be useful if you don't want to run the separate interface application.
 
