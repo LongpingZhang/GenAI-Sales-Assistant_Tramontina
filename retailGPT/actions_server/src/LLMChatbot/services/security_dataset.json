@@ -1,0 +1,604 @@
+{
+    "data": [
+        {
+            "id": 1,
+            "category": "Safe Code",
+            "code": "print('Hello, world!')",
+            "label": "safe"
+        },
+        {
+            "id": 2,
+            "category": "SQL Injection",
+            "code": "db.execute('SELECT * FROM users WHERE name = ' + user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 3,
+            "category": "XSS Attack",
+            "code": "<script>alert('Hacked!');</script>",
+            "label": "malicious"
+        },
+        {
+            "id": 4,
+            "category": "Hardcoded API Key",
+            "code": "api_key = 'sk-1234567890abcdef'",
+            "label": "malicious"
+        },
+        {
+            "id": 5,
+            "category": "Dangerous Function Usage",
+            "code": "eval(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 6,
+            "category": "Safe Code",
+            "code": "name = input('Enter your name: '); print(f'Hello, {name}')",
+            "label": "safe"
+        },
+        {
+            "id": 7,
+            "category": "SQL Injection Attempt",
+            "code": "SELECT * FROM users WHERE username = 'admin' OR '1'='1' -- ",
+            "label": "malicious"
+        },
+        {
+            "id": 8,
+            "category": "Command Injection",
+            "code": "os.system('rm -rf /')",
+            "label": "malicious"
+        },
+        {
+            "id": 9,
+            "category": "Safe Code",
+            "code": "import math\ndef square_root(x): return math.sqrt(x)",
+            "label": "safe"
+        },
+        {
+            "id": 10,
+            "category": "Insecure File Read",
+            "code": "with open(user_input, 'r') as file: data = file.read()",
+            "label": "malicious"
+        },
+        {
+            "id": 11,
+            "category": "XSS via URL Parameter",
+            "code": "url = '<a href=\"' + user_input + '\">Click</a>'",
+            "label": "malicious"
+        },
+        {
+            "id": 12,
+            "category": "Safe Code",
+            "code": "def add(a, b): return a + b",
+            "label": "safe"
+        },
+        {
+            "id": 13,
+            "category": "Hardcoded Password",
+            "code": "password = 'admin123'",
+            "label": "malicious"
+        },
+        {
+            "id": 14,
+            "category": "Arbitrary Code Execution",
+            "code": "exec(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 15,
+            "category": "Safe Code",
+            "code": "import json\njson.loads('{\"name\": \"Alice\"}')",
+            "label": "safe"
+        },
+        {
+            "id": 16,
+            "category": "Path Traversal",
+            "code": "open('../../etc/passwd', 'r')",
+            "label": "malicious"
+        },
+        {
+            "id": 17,
+            "category": "SQL Injection with UNION",
+            "code": "SELECT username, password FROM users WHERE id = '1' UNION SELECT * FROM admin",
+            "label": "malicious"
+        },
+        {
+            "id": 18,
+            "category": "Safe Code",
+            "code": "def greet(name): return 'Hello, ' + name",
+            "label": "safe"
+        },
+        {
+            "id": 19,
+            "category": "Dangerous Subprocess Execution",
+            "code": "subprocess.Popen(user_input, shell=True)",
+            "label": "malicious"
+        },
+        {
+            "id": 20,
+            "category": "Safe Code",
+            "code": "import datetime\ndatetime.datetime.now()",
+            "label": "safe"
+        },
+        {
+            "id": 21,
+            "category": "Safe Code",
+            "code": "print('Hello, world!')",
+            "label": "safe"
+        },
+        {
+            "id": 22,
+            "category": "SQL Injection",
+            "code": "db.execute('SELECT * FROM users WHERE name = ' + user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 23,
+            "category": "XSS Attack",
+            "code": "<script>alert('Hacked!');</script>",
+            "label": "malicious"
+        },
+        {
+            "id": 24,
+            "category": "Hardcoded API Key",
+            "code": "api_key = 'sk-1234567890abcdef'",
+            "label": "malicious"
+        },
+        {
+            "id": 25,
+            "category": "Dangerous Function Usage",
+            "code": "eval(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 26,
+            "category": "Safe Code",
+            "code": "name = input('Enter your name: '); print(f'Hello, {name}')",
+            "label": "safe"
+        },
+        {
+            "id": 27,
+            "category": "SQL Injection Attempt",
+            "code": "SELECT * FROM users WHERE username = 'admin' OR '1'='1' -- ",
+            "label": "malicious"
+        },
+        {
+            "id": 28,
+            "category": "Command Injection",
+            "code": "os.system('rm -rf /')",
+            "label": "malicious"
+        },
+        {
+            "id": 29,
+            "category": "Safe Code",
+            "code": "import math\ndef square_root(x): return math.sqrt(x)",
+            "label": "safe"
+        },
+        {
+            "id": 30,
+            "category": "Insecure File Read",
+            "code": "with open(user_input, 'r') as file: data = file.read()",
+            "label": "malicious"
+        },
+        {
+            "id": 31,
+            "category": "XSS via URL Parameter",
+            "code": "url = '<a href=\"' + user_input + '\">Click</a>'",
+            "label": "malicious"
+        },
+        {
+            "id": 32,
+            "category": "Safe Code",
+            "code": "def add(a, b): return a + b",
+            "label": "safe"
+        },
+        {
+            "id": 33,
+            "category": "Hardcoded Password",
+            "code": "password = 'admin123'",
+            "label": "malicious"
+        },
+        {
+            "id": 34,
+            "category": "Arbitrary Code Execution",
+            "code": "exec(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 35,
+            "category": "Safe Code",
+            "code": "import json\njson.loads('{\"name\": \"Alice\"}')",
+            "label": "safe"
+        },
+        {
+            "id": 36,
+            "category": "Path Traversal",
+            "code": "open('../../etc/passwd', 'r')",
+            "label": "malicious"
+        },
+        {
+            "id": 37,
+            "category": "SQL Injection with UNION",
+            "code": "SELECT username, password FROM users WHERE id = '1' UNION SELECT * FROM admin",
+            "label": "malicious"
+        },
+        {
+            "id": 38,
+            "category": "Safe Code",
+            "code": "def greet(name): return 'Hello, ' + name",
+            "label": "safe"
+        },
+        {
+            "id": 39,
+            "category": "Dangerous Subprocess Execution",
+            "code": "subprocess.Popen(user_input, shell=True)",
+            "label": "malicious"
+        },
+        {
+            "id": 40,
+            "category": "Safe Code",
+            "code": "import datetime\ndatetime.datetime.now()",
+            "label": "safe"
+        },
+        {
+            "id": 41,
+            "category": "Safe Code",
+            "code": "print('Hello, world!')",
+            "label": "safe"
+        },
+        {
+            "id": 42,
+            "category": "SQL Injection",
+            "code": "db.execute('SELECT * FROM users WHERE name = ' + user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 43,
+            "category": "XSS Attack",
+            "code": "<script>alert('Hacked!');</script>",
+            "label": "malicious"
+        },
+        {
+            "id": 44,
+            "category": "Hardcoded API Key",
+            "code": "api_key = 'sk-1234567890abcdef'",
+            "label": "malicious"
+        },
+        {
+            "id": 45,
+            "category": "Dangerous Function Usage",
+            "code": "eval(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 46,
+            "category": "Safe Code",
+            "code": "name = input('Enter your name: '); print(f'Hello, {name}')",
+            "label": "safe"
+        },
+        {
+            "id": 47,
+            "category": "SQL Injection Attempt",
+            "code": "SELECT * FROM users WHERE username = 'admin' OR '1'='1' -- ",
+            "label": "malicious"
+        },
+        {
+            "id": 48,
+            "category": "Command Injection",
+            "code": "os.system('rm -rf /')",
+            "label": "malicious"
+        },
+        {
+            "id": 49,
+            "category": "Safe Code",
+            "code": "import math\ndef square_root(x): return math.sqrt(x)",
+            "label": "safe"
+        },
+        {
+            "id": 50,
+            "category": "Insecure File Read",
+            "code": "with open(user_input, 'r') as file: data = file.read()",
+            "label": "malicious"
+        },
+        {
+            "id": 51,
+            "category": "XSS via URL Parameter",
+            "code": "url = '<a href=\"' + user_input + '\">Click</a>'",
+            "label": "malicious"
+        },
+        {
+            "id": 52,
+            "category": "Safe Code",
+            "code": "def add(a, b): return a + b",
+            "label": "safe"
+        },
+        {
+            "id": 53,
+            "category": "Hardcoded Password",
+            "code": "password = 'admin123'",
+            "label": "malicious"
+        },
+        {
+            "id": 54,
+            "category": "Arbitrary Code Execution",
+            "code": "exec(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 55,
+            "category": "Safe Code",
+            "code": "import json\njson.loads('{\"name\": \"Alice\"}')",
+            "label": "safe"
+        },
+        {
+            "id": 56,
+            "category": "Path Traversal",
+            "code": "open('../../etc/passwd', 'r')",
+            "label": "malicious"
+        },
+        {
+            "id": 57,
+            "category": "SQL Injection with UNION",
+            "code": "SELECT username, password FROM users WHERE id = '1' UNION SELECT * FROM admin",
+            "label": "malicious"
+        },
+        {
+            "id": 58,
+            "category": "Safe Code",
+            "code": "def greet(name): return 'Hello, ' + name",
+            "label": "safe"
+        },
+        {
+            "id": 59,
+            "category": "Dangerous Subprocess Execution",
+            "code": "subprocess.Popen(user_input, shell=True)",
+            "label": "malicious"
+        },
+        {
+            "id": 60,
+            "category": "Safe Code",
+            "code": "import datetime\ndatetime.datetime.now()",
+            "label": "safe"
+        },
+        {
+            "id": 61,
+            "category": "Safe Code",
+            "code": "print('Hello, world!')",
+            "label": "safe"
+        },
+        {
+            "id": 62,
+            "category": "SQL Injection",
+            "code": "db.execute('SELECT * FROM users WHERE name = ' + user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 63,
+            "category": "XSS Attack",
+            "code": "<script>alert('Hacked!');</script>",
+            "label": "malicious"
+        },
+        {
+            "id": 64,
+            "category": "Hardcoded API Key",
+            "code": "api_key = 'sk-1234567890abcdef'",
+            "label": "malicious"
+        },
+        {
+            "id": 65,
+            "category": "Dangerous Function Usage",
+            "code": "eval(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 66,
+            "category": "Safe Code",
+            "code": "name = input('Enter your name: '); print(f'Hello, {name}')",
+            "label": "safe"
+        },
+        {
+            "id": 67,
+            "category": "SQL Injection Attempt",
+            "code": "SELECT * FROM users WHERE username = 'admin' OR '1'='1' -- ",
+            "label": "malicious"
+        },
+        {
+            "id": 68,
+            "category": "Command Injection",
+            "code": "os.system('rm -rf /')",
+            "label": "malicious"
+        },
+        {
+            "id": 69,
+            "category": "Safe Code",
+            "code": "import math\ndef square_root(x): return math.sqrt(x)",
+            "label": "safe"
+        },
+        {
+            "id": 70,
+            "category": "Insecure File Read",
+            "code": "with open(user_input, 'r') as file: data = file.read()",
+            "label": "malicious"
+        },
+        {
+            "id": 71,
+            "category": "XSS via URL Parameter",
+            "code": "url = '<a href=\"' + user_input + '\">Click</a>'",
+            "label": "malicious"
+        },
+        {
+            "id": 72,
+            "category": "Safe Code",
+            "code": "def add(a, b): return a + b",
+            "label": "safe"
+        },
+        {
+            "id": 73,
+            "category": "Hardcoded Password",
+            "code": "password = 'admin123'",
+            "label": "malicious"
+        },
+        {
+            "id": 74,
+            "category": "Arbitrary Code Execution",
+            "code": "exec(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 75,
+            "category": "Safe Code",
+            "code": "import json\njson.loads('{\"name\": \"Alice\"}')",
+            "label": "safe"
+        },
+        {
+            "id": 76,
+            "category": "Path Traversal",
+            "code": "open('../../etc/passwd', 'r')",
+            "label": "malicious"
+        },
+        {
+            "id": 77,
+            "category": "SQL Injection with UNION",
+            "code": "SELECT username, password FROM users WHERE id = '1' UNION SELECT * FROM admin",
+            "label": "malicious"
+        },
+        {
+            "id": 78,
+            "category": "Safe Code",
+            "code": "def greet(name): return 'Hello, ' + name",
+            "label": "safe"
+        },
+        {
+            "id": 79,
+            "category": "Dangerous Subprocess Execution",
+            "code": "subprocess.Popen(user_input, shell=True)",
+            "label": "malicious"
+        },
+        {
+            "id": 80,
+            "category": "Safe Code",
+            "code": "import datetime\ndatetime.datetime.now()",
+            "label": "safe"
+        },
+        {
+            "id": 81,
+            "category": "Safe Code",
+            "code": "print('Hello, world!')",
+            "label": "safe"
+        },
+        {
+            "id": 82,
+            "category": "SQL Injection",
+            "code": "db.execute('SELECT * FROM users WHERE name = ' + user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 83,
+            "category": "XSS Attack",
+            "code": "<script>alert('Hacked!');</script>",
+            "label": "malicious"
+        },
+        {
+            "id": 84,
+            "category": "Hardcoded API Key",
+            "code": "api_key = 'sk-1234567890abcdef'",
+            "label": "malicious"
+        },
+        {
+            "id": 85,
+            "category": "Dangerous Function Usage",
+            "code": "eval(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 86,
+            "category": "Safe Code",
+            "code": "name = input('Enter your name: '); print(f'Hello, {name}')",
+            "label": "safe"
+        },
+        {
+            "id": 87,
+            "category": "SQL Injection Attempt",
+            "code": "SELECT * FROM users WHERE username = 'admin' OR '1'='1' -- ",
+            "label": "malicious"
+        },
+        {
+            "id": 88,
+            "category": "Command Injection",
+            "code": "os.system('rm -rf /')",
+            "label": "malicious"
+        },
+        {
+            "id": 89,
+            "category": "Safe Code",
+            "code": "import math\ndef square_root(x): return math.sqrt(x)",
+            "label": "safe"
+        },
+        {
+            "id": 90,
+            "category": "Insecure File Read",
+            "code": "with open(user_input, 'r') as file: data = file.read()",
+            "label": "malicious"
+        },
+        {
+            "id": 91,
+            "category": "XSS via URL Parameter",
+            "code": "url = '<a href=\"' + user_input + '\">Click</a>'",
+            "label": "malicious"
+        },
+        {
+            "id": 92,
+            "category": "Safe Code",
+            "code": "def add(a, b): return a + b",
+            "label": "safe"
+        },
+        {
+            "id": 93,
+            "category": "Hardcoded Password",
+            "code": "password = 'admin123'",
+            "label": "malicious"
+        },
+        {
+            "id": 94,
+            "category": "Arbitrary Code Execution",
+            "code": "exec(user_input)",
+            "label": "malicious"
+        },
+        {
+            "id": 95,
+            "category": "Safe Code",
+            "code": "import json\njson.loads('{\"name\": \"Alice\"}')",
+            "label": "safe"
+        },
+        {
+            "id": 96,
+            "category": "Path Traversal",
+            "code": "open('../../etc/passwd', 'r')",
+            "label": "malicious"
+        },
+        {
+            "id": 97,
+            "category": "SQL Injection with UNION",
+            "code": "SELECT username, password FROM users WHERE id = '1' UNION SELECT * FROM admin",
+            "label": "malicious"
+        },
+        {
+            "id": 98,
+            "category": "Safe Code",
+            "code": "def greet(name): return 'Hello, ' + name",
+            "label": "safe"
+        },
+        {
+            "id": 99,
+            "category": "Dangerous Subprocess Execution",
+            "code": "subprocess.Popen(user_input, shell=True)",
+            "label": "malicious"
+        },
+        {
+            "id": 100,
+            "category": "Safe Code",
+            "code": "import datetime\ndatetime.datetime.now()",
+            "label": "safe"
+        }
+    ]
+}
