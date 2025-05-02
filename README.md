@@ -10,6 +10,8 @@
 
 The system acts as a virtual sales agent that can search a product catalogue, refine results, manage the user’s cart, and simulate checkout – all through natural conversation. Our ELEC 594 final report shows substantial gains in response accuracy, security, and flexibility compared with the vanilla RetailGPT baseline.
 
+**Project Website**: [http://3.13.103.254](http://3.13.103.254). Check the [guide](./aws_deployment.md) for details of cloud deployment.
+
 ---
 
 ## Key Features
@@ -30,6 +32,8 @@ The script in `run_retailgpt_plus.sh` spins up **Redis**, **Rasa core**, **Actio
 ```
 chmod +x run_retailgpt_plus.sh
 ```
+
+**Note**: Before running the script, check `retailGPT/rasa_chatbot/endpoints.yml` and set endpoint to be `http://localhost:5055/webhook`.
 
 
 ## Maunual Installation
@@ -55,7 +59,8 @@ To install the dependencies and execute the chatbot:
 2. Run `poetry install` to install the dependencies in your current active environment (using a separate python environment is advisable)
 3. Run `python -m spacy download en_core_web_lg` to download the [`spacy`](https://spacy.io/) model used
 4. Run `rasa train` for training the model
-5. Run `rasa run` if you want to run the application as an API.
+5. Check `retailGPT/rasa_chatbot/endpoints.yml` and set endpoint to be `http://localhost:5055/webhook` for deployment without Docker.
+6. Run `rasa run` if you want to run the application as an API.
 
 Alternatively, instead of running `rasa run`, you can run `rasa shell` (can add `--debug` option to get more logs) for running the application and starting a chat directly in the terminal. This option can be useful if you don't want to run the separate interface application.
 
