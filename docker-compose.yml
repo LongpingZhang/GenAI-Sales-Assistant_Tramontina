@@ -4,6 +4,8 @@ services:
     build:
       context: ./retailGPT/rasa_chatbot
       dockerfile: Dockerfile.rasa
+    environment:
+      - ACTIONS_HOST
     restart: unless-stopped
     ports:
       - "5005:5005"
