@@ -20,9 +20,9 @@ except Exception:
     _tweet_class_map = {}
 
 # Placeholder imports
-from .llm_handler import LLMHandler
-from .words_to_be_filtered import words_to_be_filtered
-from .prompts import prompt_hack
+from retailGPT.actions_server.src.LLMChatbot.services.llm_handler import LLMHandler
+from retailGPT.actions_server.src.LLMChatbot.services.words_to_be_filtered import words_to_be_filtered
+from retailGPT.actions_server.src.LLMChatbot.services.prompts import prompt_hack
 
 # Configuration
 RATE_LIMIT = 10
