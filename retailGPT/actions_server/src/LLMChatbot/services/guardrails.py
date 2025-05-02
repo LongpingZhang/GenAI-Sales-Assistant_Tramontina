@@ -21,9 +21,9 @@ except Exception:
     _tweet_class_map = {}
 
 # Placeholder imports
-from prompts import prompt_hack
-from llm_handler import LLMHandler
-from words_to_be_filtered import words_to_be_filtered
+from .prompts import prompt_hack
+from .llm_handler import LLMHandler
+from .words_to_be_filtered import words_to_be_filtered
 
 # Configuration
 RATE_LIMIT = 10
