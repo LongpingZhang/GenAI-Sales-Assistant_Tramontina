@@ -88,6 +88,65 @@ nlu:
     - [12345-678](zipcode)
     - [12345678](zipcode)
     - [87654321](zipcode)
+# - intent: inform_product
+#   examples: |
+#     - I need a [cutting board](subcategory)
+#     - I want to buy [cookware](category)
+#     - Do you have [fry pans](subcategory)?
+#     - I am looking for [bakeware](category)
+#     - Show me [mixing bowls](subcategory)
+#     - I need [kitchen tools](category)
+#     - Do you have a [knife](subcategory)?
+# - intent: ask_categories
+#   examples: |
+#     - What do you have?
+#     - What products do you sell?
+#     - Can you show me product categories?
+#     - What are the available products?
+# # - intent: ambiguous_search
+# #   examples: |
+# #     - I want to buy something
+# #     - Can you recommend a product?
+# #     - I need help finding a product
+# #     - Search for products
+# #     - Find me something to buy
+# - lookup: category
+#   examples: |
+#     - cookware
+#     - bakeware
+#     - kitchen tools
+#     - storage & organization
+#     - specialty cookware
+# - lookup: subcategory
+#   examples: |
+#     - braisers
+#     - casseroles
+#     - dutch ovens
+#     - frying pans
+#     - grill pans
+#     - skillets
+#     - sauce pans
+#     - saute pans
+#     - stock pots
+#     - sauce pots
+#     - multi-cookers
+#     - roasting pans
+#     - bakeware sets
+#     - knives
+#     - knife sets
+#     - steak knife sets
+#     - cutting boards
+#     - serving boards
+#     - dinnerware
+#     - flatware
+#     - serveware
+#     - chafing dish
+#     - colanders
+#     - grilling tools
+#     - mixing bowls
+#     - storage
+#     - trash cans
+#     - utensils
 - intent: conversation
   examples: |
     - I want beer
@@ -99,11 +158,8 @@ nlu:
     - What are the available products?
     - How much is the beer?
     - What are the options?
-    - Add Skol to the cart
-    - I want to buy Brahma
+    - Add the pot to the cart
     - 5 units
-    - 5 beers
-    - Make a delivery
     - Place an order
     - Purchase products
     - Please add to the cart
@@ -117,15 +173,9 @@ nlu:
     - clear the cart
     - empty the cart
     - remove the beer
-    - I don't want this Corona anymore
-    - add more vodka
-    - what beer brands do you have
-    - what kind of liquor do you have
-    - I want a snack
-    - I want to buy a snack
-    - Do you have meat?
-    - I need ice
-    - What products do you sell?
+    - I don't want this pot anymore
+    - add more bowls
+    - what brands do you have
 - intent: inform
   examples: |
     - [cash](payment_method)

@@ -71,7 +71,10 @@ class ProductHandler:
 
         purchase_history_dataset = ProductHandler._get_purchase_history_dataset()
 
-        index = int(zipcode[-1])
+        # TODO: Implement a real purchase history dataset.
+        # index = int(zipcode[-1])
+        index = 0
+        
         if index >= len(purchase_history_dataset):
             return ""
 

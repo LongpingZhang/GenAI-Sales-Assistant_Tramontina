@@ -2,34 +2,90 @@ version: "3.1"
 
 stories:
 
+# - story: greeting
+#   steps:
+#   - intent: greet
+#   - action: utter_greet
+
+# - story: user_asks_for_categories
+#   steps:
+#   - intent: ask_categories
+#   - action: utter_list_categories
+#   - intent: inform_product
+#     entities:
+#     - category: cookware
+#   - slot_was_set:
+#     - category: cookware
+#   - action: list_subcategories
+#   - intent: inform_product
+#     entities:
+#     - subcategory: fry pans
+#   - slot_was_set:
+#     - subcategory: fry pans
+#   - action: llm_processing
+#   - intent: conversation
+#   - action: llm_processing
+#   - intent: nlu_fallback
+#   - action: llm_processing
+#   - intent: inform_product
+#     entities:
+#     - subcategory: knives
+#   - slot_was_set:
+#     - subcategory: knives
+#   - action: llm_processing
+
+
+# - story: user_provides_category
+#   steps:
+#   - intent: inform_product
+#     entities:
+#     - category: cookware
+#   - slot_was_set:
+#     - category: cookware
+#   - action: list_subcategories
+#   - intent: conversation
+#   - action: llm_processing
+#   - intent: nlu_fallback
+#   - action: llm_processing
+
+# - story: user_provides_subcategory
+#   steps:
+#   - intent: inform_product
+#     entities:
+#     - subcategory: fry pans
+#   - slot_was_set:
+#     - subcategory: fry pans
+#   - action: llm_processing
+#   - intent: conversation
+#   - action: llm_processing
+#   - intent: nlu_fallback
+#   - action: llm_processing
+
+# - story: user_provides_both_category_and_subcategory
+#   steps:
+#   - intent: inform_product
+#     entities:
+#     - category: cookware
+#     - subcategory: fry pans
+#   - slot_was_set:
+#     - category: cookware
+#     - subcategory: fry pans
+#   - action: llm_processing
+#   - intent: conversation
+#   - action: llm_processing
+#   - intent: nlu_fallback
+#   - action: llm_processing
+
+# - story: user_provides_ambiguous_input
+#   steps:
+#   - intent: ambiguous_search
+#   - action: utter_list_categories
+
 - story: interactive_story_1
   steps:
   - intent: greet
   - action: utter_greet
-  - action: zipcode_form
-  - active_loop: zipcode_form
-  - slot_was_set:
-    - requested_slot: legal_age
-  - intent: affirm
-  - slot_was_set:
-    - legal_age: true
-  - action: zipcode_form
-  - slot_was_set:
-    - legal_age: true
-  - slot_was_set:
-    - requested_slot: zipcode
-  - intent: inform_zipcode
-    entities:
-    - zipcode: '12345678'
-  - slot_was_set:
-    - zipcode: '12345678'
-  - action: zipcode_form
-  - slot_was_set:
-    - zipcode: '12345678'
-  - slot_was_set:
-    - requested_slot: null
-  - active_loop: null
-  - action: process_cached_user_demands
+#   # - action: process_cached_user_demands
   - intent: conversation
   - action: llm_processing
   - intent: nlu_fallback

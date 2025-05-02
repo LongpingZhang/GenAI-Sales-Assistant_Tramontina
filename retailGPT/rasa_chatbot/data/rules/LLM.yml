@@ -2,16 +2,22 @@
 
   rules:
 
-    - rule: Send the message to the LLM anytime the NLU fallback is triggered outside a loop
-      condition:
-        - active_loop: null
-      steps:
-      - intent: nlu_fallback
-      - action: llm_processing
+    # - rule: Send the message to the LLM anytime the NLU fallback is triggered outside a loop
+    #   condition:
+    #     - active_loop: null
+    #     - slot_was_set:
+    #       - category: "set"
+    #       - subcategory: "set"
+    #   steps:
+    #   - intent: nlu_fallback
+    #   - action: llm_processing
 
     - rule: Send the message to the LLM anytime the message is in the context of the conversation examples
       condition:
         - active_loop: null
+        # - slot_was_set:
+        #   - category: "set"
+        #   - subcategory: "set"
       steps:
       - intent: conversation
       - action: llm_processing
