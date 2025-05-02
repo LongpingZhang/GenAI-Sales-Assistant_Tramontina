@@ -10,6 +10,8 @@
 
 The system acts as a virtual sales agent that can search a product catalogue, refine results, manage the user’s cart, and simulate checkout – all through natural conversation. Our ELEC 594 final report shows substantial gains in response accuracy, security, and flexibility compared with the vanilla RetailGPT baseline.
 
+**Project Website**: [http://3.13.103.254](http://3.13.103.254). Check the [guide](./aws_deployment.md) for details of cloud deployment.
+
 ---
 
 ## Key Features
