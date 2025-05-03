@@ -5,7 +5,7 @@ from utils.data_utils import chat_to_word, generate_conversation_id
 
 # Set page title
 im = Image.open("./images/neuralmind.png")
-st.set_page_config(page_title="Retail-GPT prototype demo", page_icon=im)
+st.set_page_config(page_title="Retail-GPT+ demo", page_icon=im)
 
 # Hide default Streamlit footer and menu
 hide_default_format = """
@@ -23,7 +23,7 @@ if "conversation_id" not in st.session_state:
 if "messages" not in st.session_state:
     st.session_state["messages"] = []
 
-st.title("💬 Retail-GPT prototype demonstration")
+st.title("💬 Retail-GPT+ demonstration")
 
 
 def process_reset_button_click() -> None:
@@ -35,7 +35,7 @@ def process_reset_button_click() -> None:
 
 
 with st.sidebar:
-    st.write("Use this interface to interact with Retail-GPT and place orders at an fictional Foo convenience store.")
+    st.write("Use this interface to interact with Retail-GPT+ and place orders at an fictional Foo convenience store.")
     st.button("Restart conversation", on_click=process_reset_button_click)
     st.write(
         "👇 You can download the current conversation as a Word document by clicking the button below."
