@@ -1,5 +1,5 @@
 action_endpoint:
-  url: ${ACTIONS_ENDPOINT_URL}
+  # url: ${ACTIONS_ENDPOINT_URL}
 
   # Use this if not using docker
-  #url: http://localhost:5055/webhook
+  url: http://localhost:5055/webhook
